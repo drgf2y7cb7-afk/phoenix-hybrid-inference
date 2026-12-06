@@ -1,0 +1,294 @@
+--- a/apps/cli/main.cpp
++++ b/apps/cli/main.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "ninfer_build_id.h"
+ #include "options.h"
+ #include "product/logging/engine_diagnostics.h"
+--- a/apps/cli/options.cpp
++++ b/apps/cli/options.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "options.h"
+ #include "product/hub/hub.h"
+ #include "product/kv_resident_options.h"
+--- a/apps/cli/options.h
++++ b/apps/cli/options.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ #include "ninfer/base.h"
+--- a/cmake/NinferFFmpeg.cmake
++++ b/cmake/NinferFFmpeg.cmake
+@@ -1,3 +1,4 @@
++# Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ include_guard(GLOBAL)
+ include(ExternalProject)
+ include(${CMAKE_CURRENT_LIST_DIR}/MediaSources.cmake)
+--- a/docs/cli.md
++++ b/docs/cli.md
+@@ -1,3 +1,4 @@
++<!-- Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained. -->
+ # NInfer CLI
+ 
+ `build/apps/ninfer` (the Docker image's `ninfer` command) runs one request against one v3
+--- a/docs/flint.md
++++ b/docs/flint.md
+@@ -1,3 +1,4 @@
++<!-- Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained. -->
+ # Flint
+ 
+ NInfer runs Recursive's [Flint](https://huggingface.co/RecursiveSI/flint) (`FlintForCausalLM`), a
+--- a/docs/gemma4.md
++++ b/docs/gemma4.md
+@@ -1,3 +1,4 @@
++<!-- Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained. -->
+ # Gemma 4 26B-A4B and 31B
+ 
+ NInfer runs two of Google's Gemma 4 models (`Gemma4ForConditionalGeneration`: the text model
+--- a/docs/maintainer/pipeline-stages.md
++++ b/docs/maintainer/pipeline-stages.md
+@@ -1,3 +1,4 @@
++<!-- Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained. -->
+ # Multi-GPU: layer pipeline stages
+ 
+ `--devices A,B,...` splits the model's layers into one pipeline stage per GPU. Each stage owns its
+--- a/docs/serving.md
++++ b/docs/serving.md
+@@ -1,3 +1,4 @@
++<!-- Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained. -->
+ # HTTP serving
+ 
+ `build/apps/ninfer-serve` loads one v3 `.ninfer` artifact and exposes OpenAI-, Anthropic- and
+--- a/include/ninfer/engine_options.h
++++ b/include/ninfer/engine_options.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // Engine startup options: KV capacity, speculative decoding, diagnostics, the context cache,
+--- a/src/core/cpu_spin_pool.cpp
++++ b/src/core/cpu_spin_pool.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "core/cpu_spin_pool.h"
+ 
+ #include <algorithm>
+--- a/src/core/cpu_spin_pool.h
++++ b/src/core/cpu_spin_pool.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // CPU workers for routed experts computed on the host while the GPU runs (every MoE family's
+--- a/src/core/expert_delivery.cu
++++ b/src/core/expert_delivery.cu
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "core/expert_delivery.h"
+ 
+ #include "core/cpu_spin_pool.h"
+--- a/src/core/expert_delivery.h
++++ b/src/core/expert_delivery.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ #include "core/expert_disk.h"
+--- a/src/core/expert_tier.cpp
++++ b/src/core/expert_tier.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "core/expert_tier.h"
+ 
+ #include <algorithm>
+--- a/src/core/expert_tier.h
++++ b/src/core/expert_tier.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // Which routed experts a device expert cache holds, decided by how often decode and verification
+--- a/src/models/flint/executor.cpp
++++ b/src/models/flint/executor.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "models/flint/executor.h"
+ 
+ #include "core/cpu_spin_pool.h"
+--- a/src/models/flint/executor.h
++++ b/src/models/flint/executor.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // The forward pass of Flint over a loaded Model. Each sequence owns an F16 cache per block: keys
+--- a/src/models/flint/model.cpp
++++ b/src/models/flint/model.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "models/flint/model.h"
+ 
+ #include "artifact/binder.h"
+--- a/src/models/flint/model.h
++++ b/src/models/flint/model.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // Flint (FlintForCausalLM): the immutable model a v3 artifact describes. Matrices stay in the GGUF
+--- a/src/models/gemma4/executor.cpp
++++ b/src/models/gemma4/executor.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "models/gemma4/executor.h"
+ 
+ #include "core/cpu_spin_pool.h"
+--- a/src/models/gemma4/executor.h
++++ b/src/models/gemma4/executor.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // The forward pass of Gemma 4 over a loaded Model. Each sequence owns a cache per block, F16 or a
+--- a/src/models/gemma4/model.cpp
++++ b/src/models/gemma4/model.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "models/gemma4/model.h"
+ 
+ #include "artifact/binder.h"
+--- a/src/models/gemma4/model.h
++++ b/src/models/gemma4/model.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // Gemma 4 (Gemma4ForCausalLM): the immutable model a v3 artifact describes. Matrices stay in the
+--- a/src/runtime/engine/engine.cpp
++++ b/src/runtime/engine/engine.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "ninfer/engine.h"
+ #include "text/bad_words.h"
+ #include "text/structured_output.h"
+--- a/src/runtime/engine/flint_core.cpp
++++ b/src/runtime/engine/flint_core.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "runtime/engine/flint_core.h"
+ 
+ #include "artifact/formats.h"
+--- a/src/runtime/engine/gemma4_core.cpp
++++ b/src/runtime/engine/gemma4_core.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "runtime/engine/gemma4_core.h"
+ 
+ #include "artifact/formats.h"
+--- a/src/runtime/engine/model_instance.cpp
++++ b/src/runtime/engine/model_instance.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "runtime/engine/model_instance.h"
+ 
+ #include "core/vmm.h"
+--- a/src/serve/generation_service.cpp
++++ b/src/serve/generation_service.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "serve/generation_service.h"
+ 
+ #include "product/media_acquire/acquire.h"
+--- a/src/serve/request_log.cpp
++++ b/src/serve/request_log.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "serve/request_log.h"
+ #include "product/logging/pretty_format.h"
+ #include "product/reasoning_loop_options.h"
+--- a/src/serve/serve_options.cpp
++++ b/src/serve/serve_options.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #include "serve/serve_options.h"
+ #include "product/hub/hub.h"
+ #include "product/kv_resident_options.h"
+--- a/src/serve/serve_options.h
++++ b/src/serve/serve_options.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ #include "ninfer/base.h"
+--- a/tests/README.md
++++ b/tests/README.md
+@@ -1,3 +1,4 @@
++<!-- Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained. -->
+ # Tests
+ 
+ The retained tests protect current `.ninfer`, numerical operator, model, runtime-transaction,
+--- a/tests/cmake/CoreTests.cmake
++++ b/tests/cmake/CoreTests.cmake
+@@ -1,3 +1,4 @@
++# Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ # This target deliberately receives no src/, CUDA, artifact, kernel, or target
+ # include root. It proves that the public product headers stand alone.
+ add_executable(ninfer_public_api_test "${CMAKE_CURRENT_LIST_DIR}/../test_public_api.cpp")
+--- a/tests/models/flint/tests.cmake
++++ b/tests/models/flint/tests.cmake
+@@ -1,3 +1,4 @@
++# Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ ninfer_add_test(ninfer_flint_kernels_test
+   SOURCES "${CMAKE_CURRENT_LIST_DIR}/test_kernels.cpp"
+   LIBRARIES ninfer_model_runtime)
+--- a/tests/models/gemma4/tests.cmake
++++ b/tests/models/gemma4/tests.cmake
+@@ -1,3 +1,4 @@
++# Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ ninfer_add_test(ninfer_gemma4_kernels_test
+   SOURCES "${CMAKE_CURRENT_LIST_DIR}/test_kernels.cpp"
+   LIBRARIES ninfer_model_runtime)
+--- a/tests/test_expert_tier.cpp
++++ b/tests/test_expert_tier.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ // The host side of every MoE family's host and disk experts: the expert tier must fill free slots
+ // first, swap a candidate in only when its count beats the victim's, times the gain ratio, by the
+ // gain, pair the hottest candidates with the coldest victims of their own pool, order a round by
+--- a/src/core/expert_prompt_history.h
++++ b/src/core/expert_prompt_history.h
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ #pragma once
+ 
+ // Compact host-side routing evidence. A row identifies a physical expert bank, while
+--- a/tests/models/flint/test_expert_parallel_real.cpp
++++ b/tests/models/flint/test_expert_parallel_real.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ // Real Flint host/disk expert parallelism. No download: NINFER_FLINT_ARTIFACT opts in.
+ // NINFER_FLINT_PARALLEL_DEVICES selects two CUDA ids (default 0,1; 0,0 is a logical-rank
+ // check only). NINFER_FLINT_PARALLEL_EXTENDED=1 also reverses the unequal split and uses a
+--- a/tests/models/gemma4/test_adaptive_real.cpp
++++ b/tests/models/gemma4/test_adaptive_real.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ // Native single-GPU wide prefill is the independent placement reference. The adaptive
+ // run keeps that same KV state while entering hybrid decode, then returns to wide prefill.
+ // Full public-vocabulary bit comparisons and route conservation catch omitted peer experts;
+--- a/tests/models/gemma4/test_hybrid_real.cpp
++++ b/tests/models/gemma4/test_hybrid_real.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ // Focused real-artifact invariance: narrow Gemma INT8-KV execution with matched
+ // fixed-point expert arithmetic. Tests the actual mixed-format artifact, host cache
+ // mapping and CPU/GPU partition; not an independent oracle for unchanged kernels.
+--- a/tests/test_expert_prompt_history.cpp
++++ b/tests/test_expert_prompt_history.cpp
+@@ -1,3 +1,4 @@
++// Phoenix experimental modifications (2026-12-05); upstream attribution and Apache-2.0 terms retained.
+ // Host-only checks: shared-bank visit accounting, ownership conservation, actual local
+ // route mass, and current-request heat displacing cold historical placements without reset.
+ #include "core/expert_prompt_history.h"

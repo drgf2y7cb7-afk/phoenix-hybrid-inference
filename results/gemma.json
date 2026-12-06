@@ -1,0 +1,1027 @@
+{
+  "source": "adaptive-expansion-results.json, recorded2026-12-05",
+  "hardware": {
+    "gpus": [
+      "RTX4060 8GiB",
+      "RTX2070 8GiB"
+    ],
+    "cpu": "Historical pre-upgradeCPU; exact2700/2700X identity not verified for these runs. Do not equate with laterRyzen3700X Pascal host.",
+    "cpu_workers": 8
+  },
+  "gemma": {
+    "workspace_loan_bytes": 535147520,
+    "workspace_loan_slots": 127,
+    "capacity_tokens": 65536,
+    "kv_dtype": "int8",
+    "correctness": {
+      "status": "PASS",
+      "full_vocabulary_arrays_exact": 40,
+      "borrowed_evidence": [
+        "BORROWED prompt-33-decode bytes=535147520 slots=127 8 total CPU threads (rank 0: 4 pinned threads, borrowed_admissions=129, borrowed_pair_hits=612, cache_slots=23, cacheMiB=63, decode_loanMiB=510, decode_loan_slots=127, decode_scratchMiB=703, rank 1: 4 pinned threads, cache_slots=23, cacheMiB=63)",
+        "BORROWED prompt-257-decode bytes=535147520 slots=127 8 total CPU threads (rank 0: 4 pinned threads, borrowed_admissions=127, borrowed_pair_hits=722, cache_slots=23, cacheMiB=63, decode_loanMiB=510, decode_loan_slots=127, decode_scratchMiB=703, rank 1: 4 pinned threads, cache_slots=23, cacheMiB=63)"
+      ],
+      "pair_accounting": [
+        "native-host pairs=86400 expected=86400 cpu_pairs=0 primary_pairs=0 hybrid_pairs=0 exchanges=0 exchange_payload_bytes=0 transitions=0 transition_ns=0",
+        "adaptive-host pairs=86400 expected=86400 cpu_pairs=2474 primary_pairs=77760 hybrid_pairs=8640 exchanges=1080 exchange_payload_bytes=28235520 transitions=8 transition_ns=571691",
+        "routing_history imports=4 pairs=37196 bytes=62400 ns=367860 prewarm_experts=0 prewarm_bytes=0"
+      ],
+      "initial_failed_coverage_run": "combined-correctness-124840",
+      "fix": "Prefer empty borrowed workspace slots over empty ordinary bank slots; no weakening of coverage assertions"
+    },
+    "prewarm_correctness": {
+      "status": "passed",
+      "returncode": 0,
+      "exact_full_vocabulary_arrays": 40,
+      "telemetry": [
+        "BORROWED prompt-33-decode bytes=535147520 slots=127 8 total CPU threads (rank 0: 4 pinned threads, borrowed_admissions=129, borrowed_pair_hits=612, cache_slots=23, cacheMiB=63, decode_loanMiB=510, decode_loan_slots=127, decode_scratchMiB=703, rank 1: 4 pinned threads, cache_slots=23, cacheMiB=63)",
+        "BORROWED prompt-257-decode bytes=535147520 slots=127 8 total CPU threads (rank 0: 4 pinned threads, borrowed_admissions=127, borrowed_pair_hits=722, cache_slots=23, cacheMiB=63, decode_loanMiB=510, decode_loan_slots=127, decode_scratchMiB=703, rank 1: 4 pinned threads, cache_slots=23, cacheMiB=63)",
+        "routing_history imports=4 pairs=37196 bytes=62400 ns=10754521 prewarm_experts=23 prewarm_bytes=66226688"
+      ],
+      "prewarm_limit_MiB": 128,
+      "scope": "Exact native/adaptive BF16 parity including real borrowed-cache reads, prewarm and bidirectional phase transitions."
+    },
+    "performance": {
+      "default-control": {
+        "environment": {
+          "NINFER_EXPERT_TWO_PHASE": "1"
+        },
+        "cases": [
+          {
+            "case": "short",
+            "input_tokens": 11,
+            "generation_tps": 66.63740413616499,
+            "prefill_tps": 81.37517295553236,
+            "first_text_s": 0.1357537770018098,
+            "complete_s": 2.0417894220008748,
+            "output_tokens": 128,
+            "output_sha256": "fb8fb003c153fd2e314860758b647e7d7843ec310cf0444a0ab33057d24bb7c1",
+            "truncated": false
+          },
+          {
+            "case": "12k",
+            "input_tokens": 12000,
+            "generation_tps": 49.64360172765218,
+            "prefill_tps": 2798.033149085897,
+            "first_text_s": 4.293143331000465,
+            "complete_s": 5.563313570000901,
+            "output_tokens": 64,
+            "output_sha256": "a1ce492b1a8e946244e87dae8958cb916b0086351d2683e9126cc9d566e35ddc",
+            "truncated": false
+          },
+          {
+            "case": "12k-followup",
+            "input_tokens": 12064,
+            "generation_tps": 63.12558254094793,
+            "prefill_tps": 543.2922930618118,
+            "first_text_s": 0.12278577399774804,
+            "complete_s": 0.614505993999046,
+            "output_tokens": 32,
+            "output_sha256": "2d349eabfd62fc663904afe4c46c376407974a5880576df524e9a8e5a698924a",
+            "truncated": false
+          },
+          {
+            "case": "63k",
+            "input_tokens": 63000,
+            "generation_tps": 42.69013329155466,
+            "prefill_tps": 2078.535180312058,
+            "first_text_s": 30.33530836800128,
+            "complete_s": 31.06437907200234,
+            "output_tokens": 32,
+            "output_sha256": "e7623ab29f440680ec119cc9370fdfda0467b42aa74a9ac6c8c60c1f1a4a530c",
+            "truncated": false
+          },
+          {
+            "case": "structured",
+            "input_tokens": 103,
+            "generation_tps": 54.012125462908216,
+            "prefill_tps": 206.51247102246583,
+            "first_text_s": 0.6616250189981656,
+            "complete_s": 0.8469431220000843,
+            "output_tokens": 11,
+            "output_sha256": "a860c05d99c50f88f4258712bb9f78bb191836b032051784f00ff82c2f428fcb",
+            "truncated": null
+          }
+        ],
+        "phase_audit": {
+          "directory": "work/gemma-expansion/default-control",
+          "policy": "auto",
+          "threshold": 2048,
+          "cases": [
+            {
+              "case": "short",
+              "request_id": 2,
+              "actual_uncached_tokens": 11,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 30,
+                "hybrid_tokens": 330,
+                "hybrid_pairs": 2640,
+                "exchanges": 30,
+                "exchange_payload_bytes": 9318720,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 3810,
+                "hybrid_tokens": 3810,
+                "hybrid_pairs": 30480,
+                "exchanges": 3810,
+                "exchange_payload_bytes": 99608640,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 33120,
+              "execution_pairs": 33120,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 108927360,
+              "estimated_host_staging_PCIe_bytes": 217854720
+            },
+            {
+              "case": "12k",
+              "request_id": 3,
+              "actual_uncached_tokens": 12000,
+              "selected_prefill_path": "primary-prefill",
+              "prefill": {
+                "primary_visits": 175,
+                "primary_tokens": 349760,
+                "primary_pairs": 2798080,
+                "hybrid_visits": 0,
+                "hybrid_tokens": 0,
+                "hybrid_pairs": 0,
+                "exchanges": 0,
+                "exchange_payload_bytes": 0,
+                "transitions": 1,
+                "transition_ns": 12700
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 1890,
+                "hybrid_tokens": 1890,
+                "hybrid_pairs": 15120,
+                "exchanges": 1890,
+                "exchange_payload_bytes": 49412160,
+                "transitions": 1,
+                "transition_ns": 13720
+              },
+              "expert_delivery_pairs": 2813200,
+              "execution_pairs": 2813200,
+              "transition_wait_ms": 0.02642,
+              "logical_exchange_bytes": 49412160,
+              "estimated_host_staging_PCIe_bytes": 98824320
+            },
+            {
+              "case": "12k-followup",
+              "request_id": 4,
+              "actual_uncached_tokens": 64,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 30,
+                "hybrid_tokens": 1920,
+                "hybrid_pairs": 15360,
+                "exchanges": 30,
+                "exchange_payload_bytes": 54190080,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 930,
+                "hybrid_tokens": 930,
+                "hybrid_pairs": 7440,
+                "exchanges": 930,
+                "exchange_payload_bytes": 24313920,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 22800,
+              "execution_pairs": 22800,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 78504000,
+              "estimated_host_staging_PCIe_bytes": 157008000
+            },
+            {
+              "case": "63k",
+              "request_id": 5,
+              "actual_uncached_tokens": 63000,
+              "selected_prefill_path": "primary-prefill",
+              "prefill": {
+                "primary_visits": 900,
+                "primary_tokens": 1828560,
+                "primary_pairs": 14628480,
+                "hybrid_visits": 0,
+                "hybrid_tokens": 0,
+                "hybrid_pairs": 0,
+                "exchanges": 0,
+                "exchange_payload_bytes": 0,
+                "transitions": 1,
+                "transition_ns": 16510
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 930,
+                "hybrid_tokens": 930,
+                "hybrid_pairs": 7440,
+                "exchanges": 930,
+                "exchange_payload_bytes": 24313920,
+                "transitions": 1,
+                "transition_ns": 15620
+              },
+              "expert_delivery_pairs": 14635920,
+              "execution_pairs": 14635920,
+              "transition_wait_ms": 0.03213,
+              "logical_exchange_bytes": 24313920,
+              "estimated_host_staging_PCIe_bytes": 48627840
+            },
+            {
+              "case": "structured",
+              "request_id": 6,
+              "actual_uncached_tokens": 103,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 59,
+                "hybrid_tokens": 2996,
+                "hybrid_pairs": 23968,
+                "exchanges": 59,
+                "exchange_payload_bytes": 84567680,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 300,
+                "hybrid_tokens": 300,
+                "hybrid_pairs": 2400,
+                "exchanges": 300,
+                "exchange_payload_bytes": 7843200,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 26368,
+              "execution_pairs": 26368,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 92410880,
+              "estimated_host_staging_PCIe_bytes": 184821760
+            }
+          ],
+          "checks_passed": false,
+          "prefill_plans": [
+            {
+              "request": "1",
+              "uncached": "14",
+              "reused": "0",
+              "width": "7",
+              "path": "hybrid"
+            },
+            {
+              "request": "1",
+              "uncached": "7",
+              "reused": "0",
+              "width": "7",
+              "path": "hybrid"
+            },
+            {
+              "request": "2",
+              "uncached": "11",
+              "reused": "0",
+              "width": "11",
+              "path": "hybrid"
+            },
+            {
+              "request": "3",
+              "uncached": "12000",
+              "reused": "0",
+              "width": "12000",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "4",
+              "uncached": "64",
+              "reused": "12000",
+              "width": "64",
+              "path": "hybrid"
+            },
+            {
+              "request": "5",
+              "uncached": "63000",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "46616",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "30232",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "13848",
+              "reused": "0",
+              "width": "13848",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "6",
+              "uncached": "103",
+              "reused": "0",
+              "width": "94",
+              "path": "hybrid"
+            },
+            {
+              "request": "6",
+              "uncached": "9",
+              "reused": "0",
+              "width": "9",
+              "path": "hybrid"
+            }
+          ],
+          "interpretation": "Logical payload counters count actual expert calls/graph replays. Twice payload estimates host-staged PCIe traffic, not hardware-counter measurement. Transition wait includes draining prior work; it is not isolated incremental switching overhead."
+        }
+      },
+      "combined-protocol": {
+        "environment": {
+          "NINFER_GEMMA_ROUTE_HISTORY": "1",
+          "NINFER_GEMMA_ROUTE_PREWARM_MIB": "0",
+          "NINFER_GEMMA_DECODE_WORKSPACE_LOAN": "1",
+          "NINFER_EXPERT_TWO_PHASE": "1"
+        },
+        "cases": [
+          {
+            "case": "short",
+            "input_tokens": 11,
+            "generation_tps": 65.60056529546404,
+            "prefill_tps": 77.72841010911112,
+            "first_text_s": 0.1445087110005261,
+            "complete_s": 2.0805656379998254,
+            "output_tokens": 128,
+            "output_sha256": "fb8fb003c153fd2e314860758b647e7d7843ec310cf0444a0ab33057d24bb7c1",
+            "truncated": false
+          },
+          {
+            "case": "12k",
+            "input_tokens": 12000,
+            "generation_tps": 50.11606116091555,
+            "prefill_tps": 2798.8011174948615,
+            "first_text_s": 4.291271853002399,
+            "complete_s": 5.548896767002589,
+            "output_tokens": 64,
+            "output_sha256": "a1ce492b1a8e946244e87dae8958cb916b0086351d2683e9126cc9d566e35ddc",
+            "truncated": false
+          },
+          {
+            "case": "12k-followup",
+            "input_tokens": 12064,
+            "generation_tps": 65.4539557623908,
+            "prefill_tps": 437.272635737403,
+            "first_text_s": 0.15122878999682143,
+            "complete_s": 0.6254973409995728,
+            "output_tokens": 32,
+            "output_sha256": "2d349eabfd62fc663904afe4c46c376407974a5880576df524e9a8e5a698924a",
+            "truncated": false
+          },
+          {
+            "case": "63k",
+            "input_tokens": 63000,
+            "generation_tps": 44.34848513156951,
+            "prefill_tps": 2079.250071994587,
+            "first_text_s": 30.33193926199965,
+            "complete_s": 31.033525802999065,
+            "output_tokens": 32,
+            "output_sha256": "e7623ab29f440680ec119cc9370fdfda0467b42aa74a9ac6c8c60c1f1a4a530c",
+            "truncated": false
+          },
+          {
+            "case": "structured",
+            "input_tokens": 103,
+            "generation_tps": 50.3516275700377,
+            "prefill_tps": 192.82657977738737,
+            "first_text_s": 0.6839011769989156,
+            "complete_s": 0.8826838589993713,
+            "output_tokens": 11,
+            "output_sha256": "a860c05d99c50f88f4258712bb9f78bb191836b032051784f00ff82c2f428fcb",
+            "truncated": null
+          }
+        ],
+        "phase_audit": {
+          "directory": "work/gemma-expansion/combined-protocol",
+          "policy": "auto",
+          "threshold": 2048,
+          "cases": [
+            {
+              "case": "short",
+              "request_id": 2,
+              "actual_uncached_tokens": 11,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 30,
+                "hybrid_tokens": 330,
+                "hybrid_pairs": 2640,
+                "exchanges": 30,
+                "exchange_payload_bytes": 9318720,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 3810,
+                "hybrid_tokens": 3810,
+                "hybrid_pairs": 30480,
+                "exchanges": 3810,
+                "exchange_payload_bytes": 99608640,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 33120,
+              "execution_pairs": 33120,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 108927360,
+              "estimated_host_staging_PCIe_bytes": 217854720
+            },
+            {
+              "case": "12k",
+              "request_id": 3,
+              "actual_uncached_tokens": 12000,
+              "selected_prefill_path": "primary-prefill",
+              "prefill": {
+                "primary_visits": 175,
+                "primary_tokens": 349760,
+                "primary_pairs": 2798080,
+                "hybrid_visits": 0,
+                "hybrid_tokens": 0,
+                "hybrid_pairs": 0,
+                "exchanges": 0,
+                "exchange_payload_bytes": 0,
+                "transitions": 1,
+                "transition_ns": 40690
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 1890,
+                "hybrid_tokens": 1890,
+                "hybrid_pairs": 15120,
+                "exchanges": 1890,
+                "exchange_payload_bytes": 49412160,
+                "transitions": 1,
+                "transition_ns": 1207816
+              },
+              "expert_delivery_pairs": 2813200,
+              "execution_pairs": 2813200,
+              "transition_wait_ms": 1.248506,
+              "logical_exchange_bytes": 49412160,
+              "estimated_host_staging_PCIe_bytes": 98824320
+            },
+            {
+              "case": "12k-followup",
+              "request_id": 4,
+              "actual_uncached_tokens": 64,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 30,
+                "hybrid_tokens": 1920,
+                "hybrid_pairs": 15360,
+                "exchanges": 30,
+                "exchange_payload_bytes": 54190080,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 930,
+                "hybrid_tokens": 930,
+                "hybrid_pairs": 7440,
+                "exchanges": 930,
+                "exchange_payload_bytes": 24313920,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 22800,
+              "execution_pairs": 22800,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 78504000,
+              "estimated_host_staging_PCIe_bytes": 157008000
+            },
+            {
+              "case": "63k",
+              "request_id": 5,
+              "actual_uncached_tokens": 63000,
+              "selected_prefill_path": "primary-prefill",
+              "prefill": {
+                "primary_visits": 900,
+                "primary_tokens": 1828560,
+                "primary_pairs": 14628480,
+                "hybrid_visits": 0,
+                "hybrid_tokens": 0,
+                "hybrid_pairs": 0,
+                "exchanges": 0,
+                "exchange_payload_bytes": 0,
+                "transitions": 1,
+                "transition_ns": 41270
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 930,
+                "hybrid_tokens": 930,
+                "hybrid_pairs": 7440,
+                "exchanges": 930,
+                "exchange_payload_bytes": 24313920,
+                "transitions": 1,
+                "transition_ns": 1151545
+              },
+              "expert_delivery_pairs": 14635920,
+              "execution_pairs": 14635920,
+              "transition_wait_ms": 1.192815,
+              "logical_exchange_bytes": 24313920,
+              "estimated_host_staging_PCIe_bytes": 48627840
+            },
+            {
+              "case": "structured",
+              "request_id": 6,
+              "actual_uncached_tokens": 103,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 59,
+                "hybrid_tokens": 2996,
+                "hybrid_pairs": 23968,
+                "exchanges": 59,
+                "exchange_payload_bytes": 84567680,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 300,
+                "hybrid_tokens": 300,
+                "hybrid_pairs": 2400,
+                "exchanges": 300,
+                "exchange_payload_bytes": 7843200,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 26368,
+              "execution_pairs": 26368,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 92410880,
+              "estimated_host_staging_PCIe_bytes": 184821760
+            }
+          ],
+          "checks_passed": false,
+          "prefill_plans": [
+            {
+              "request": "1",
+              "uncached": "14",
+              "reused": "0",
+              "width": "7",
+              "path": "hybrid"
+            },
+            {
+              "request": "1",
+              "uncached": "7",
+              "reused": "0",
+              "width": "7",
+              "path": "hybrid"
+            },
+            {
+              "request": "2",
+              "uncached": "11",
+              "reused": "0",
+              "width": "11",
+              "path": "hybrid"
+            },
+            {
+              "request": "3",
+              "uncached": "12000",
+              "reused": "0",
+              "width": "12000",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "4",
+              "uncached": "64",
+              "reused": "12000",
+              "width": "64",
+              "path": "hybrid"
+            },
+            {
+              "request": "5",
+              "uncached": "63000",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "46616",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "30232",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "13848",
+              "reused": "0",
+              "width": "13848",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "6",
+              "uncached": "103",
+              "reused": "0",
+              "width": "94",
+              "path": "hybrid"
+            },
+            {
+              "request": "6",
+              "uncached": "9",
+              "reused": "0",
+              "width": "9",
+              "path": "hybrid"
+            }
+          ],
+          "interpretation": "Logical payload counters count actual expert calls/graph replays. Twice payload estimates host-staged PCIe traffic, not hardware-counter measurement. Transition wait includes draining prior work; it is not isolated incremental switching overhead."
+        }
+      },
+      "prewarm-protocol": {
+        "environment": {
+          "NINFER_GEMMA_ROUTE_HISTORY": "1",
+          "NINFER_GEMMA_ROUTE_PREWARM_MIB": "128",
+          "NINFER_GEMMA_DECODE_WORKSPACE_LOAN": "1",
+          "NINFER_EXPERT_TWO_PHASE": "1"
+        },
+        "cases": [
+          {
+            "case": "short",
+            "input_tokens": 11,
+            "generation_tps": 67.18070730727374,
+            "prefill_tps": 77.72288508734324,
+            "first_text_s": 0.1420316180010559,
+            "complete_s": 2.0326015000027837,
+            "output_tokens": 128,
+            "output_sha256": "fb8fb003c153fd2e314860758b647e7d7843ec310cf0444a0ab33057d24bb7c1",
+            "truncated": false
+          },
+          {
+            "case": "12k",
+            "input_tokens": 12000,
+            "generation_tps": 49.92049475793482,
+            "prefill_tps": 2794.6994129571094,
+            "first_text_s": 4.299516663999384,
+            "complete_s": 5.562135078002029,
+            "output_tokens": 64,
+            "output_sha256": "a1ce492b1a8e946244e87dae8958cb916b0086351d2683e9126cc9d566e35ddc",
+            "truncated": false
+          },
+          {
+            "case": "12k-followup",
+            "input_tokens": 12064,
+            "generation_tps": 59.63695231919085,
+            "prefill_tps": 427.4554844685953,
+            "first_text_s": 0.15484871599983308,
+            "complete_s": 0.6757420200010529,
+            "output_tokens": 32,
+            "output_sha256": "2d349eabfd62fc663904afe4c46c376407974a5880576df524e9a8e5a698924a",
+            "truncated": false
+          },
+          {
+            "case": "63k",
+            "input_tokens": 63000,
+            "generation_tps": 40.63213749370071,
+            "prefill_tps": 2079.398675699194,
+            "first_text_s": 30.322281969998585,
+            "complete_s": 31.08774129700032,
+            "output_tokens": 32,
+            "output_sha256": "e7623ab29f440680ec119cc9370fdfda0467b42aa74a9ac6c8c60c1f1a4a530c",
+            "truncated": false
+          },
+          {
+            "case": "structured",
+            "input_tokens": 103,
+            "generation_tps": 54.855385378363955,
+            "prefill_tps": 186.91193931242984,
+            "first_text_s": 0.7104373429974657,
+            "complete_s": 0.8938875619969622,
+            "output_tokens": 11,
+            "output_sha256": "a860c05d99c50f88f4258712bb9f78bb191836b032051784f00ff82c2f428fcb",
+            "truncated": null
+          }
+        ],
+        "phase_audit": {
+          "directory": "work/gemma-expansion/prewarm-protocol",
+          "policy": "auto",
+          "threshold": 2048,
+          "cases": [
+            {
+              "case": "short",
+              "request_id": 2,
+              "actual_uncached_tokens": 11,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 30,
+                "hybrid_tokens": 330,
+                "hybrid_pairs": 2640,
+                "exchanges": 30,
+                "exchange_payload_bytes": 9318720,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 3810,
+                "hybrid_tokens": 3810,
+                "hybrid_pairs": 30480,
+                "exchanges": 3810,
+                "exchange_payload_bytes": 99608640,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 33120,
+              "execution_pairs": 33120,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 108927360,
+              "estimated_host_staging_PCIe_bytes": 217854720
+            },
+            {
+              "case": "12k",
+              "request_id": 3,
+              "actual_uncached_tokens": 12000,
+              "selected_prefill_path": "primary-prefill",
+              "prefill": {
+                "primary_visits": 175,
+                "primary_tokens": 349760,
+                "primary_pairs": 2798080,
+                "hybrid_visits": 0,
+                "hybrid_tokens": 0,
+                "hybrid_pairs": 0,
+                "exchanges": 0,
+                "exchange_payload_bytes": 0,
+                "transitions": 1,
+                "transition_ns": 41650
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 1890,
+                "hybrid_tokens": 1890,
+                "hybrid_pairs": 15120,
+                "exchanges": 1890,
+                "exchange_payload_bytes": 49412160,
+                "transitions": 1,
+                "transition_ns": 9878199
+              },
+              "expert_delivery_pairs": 2813200,
+              "execution_pairs": 2813200,
+              "transition_wait_ms": 9.919849,
+              "logical_exchange_bytes": 49412160,
+              "estimated_host_staging_PCIe_bytes": 98824320
+            },
+            {
+              "case": "12k-followup",
+              "request_id": 4,
+              "actual_uncached_tokens": 64,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 30,
+                "hybrid_tokens": 1920,
+                "hybrid_pairs": 15360,
+                "exchanges": 30,
+                "exchange_payload_bytes": 54190080,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 930,
+                "hybrid_tokens": 930,
+                "hybrid_pairs": 7440,
+                "exchanges": 930,
+                "exchange_payload_bytes": 24313920,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 22800,
+              "execution_pairs": 22800,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 78504000,
+              "estimated_host_staging_PCIe_bytes": 157008000
+            },
+            {
+              "case": "63k",
+              "request_id": 5,
+              "actual_uncached_tokens": 63000,
+              "selected_prefill_path": "primary-prefill",
+              "prefill": {
+                "primary_visits": 900,
+                "primary_tokens": 1828560,
+                "primary_pairs": 14628480,
+                "hybrid_visits": 0,
+                "hybrid_tokens": 0,
+                "hybrid_pairs": 0,
+                "exchanges": 0,
+                "exchange_payload_bytes": 0,
+                "transitions": 1,
+                "transition_ns": 54650
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 930,
+                "hybrid_tokens": 930,
+                "hybrid_pairs": 7440,
+                "exchanges": 930,
+                "exchange_payload_bytes": 24313920,
+                "transitions": 1,
+                "transition_ns": 2365697
+              },
+              "expert_delivery_pairs": 14635920,
+              "execution_pairs": 14635920,
+              "transition_wait_ms": 2.420347,
+              "logical_exchange_bytes": 24313920,
+              "estimated_host_staging_PCIe_bytes": 48627840
+            },
+            {
+              "case": "structured",
+              "request_id": 6,
+              "actual_uncached_tokens": 103,
+              "selected_prefill_path": "hybrid",
+              "prefill": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 59,
+                "hybrid_tokens": 2996,
+                "hybrid_pairs": 23968,
+                "exchanges": 59,
+                "exchange_payload_bytes": 84567680,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "decode": {
+                "primary_visits": 0,
+                "primary_tokens": 0,
+                "primary_pairs": 0,
+                "hybrid_visits": 300,
+                "hybrid_tokens": 300,
+                "hybrid_pairs": 2400,
+                "exchanges": 300,
+                "exchange_payload_bytes": 7843200,
+                "transitions": 0,
+                "transition_ns": 0
+              },
+              "expert_delivery_pairs": 26368,
+              "execution_pairs": 26368,
+              "transition_wait_ms": 0.0,
+              "logical_exchange_bytes": 92410880,
+              "estimated_host_staging_PCIe_bytes": 184821760
+            }
+          ],
+          "checks_passed": true,
+          "prefill_plans": [
+            {
+              "request": "1",
+              "uncached": "14",
+              "reused": "0",
+              "width": "7",
+              "path": "hybrid"
+            },
+            {
+              "request": "1",
+              "uncached": "7",
+              "reused": "0",
+              "width": "7",
+              "path": "hybrid"
+            },
+            {
+              "request": "2",
+              "uncached": "11",
+              "reused": "0",
+              "width": "11",
+              "path": "hybrid"
+            },
+            {
+              "request": "3",
+              "uncached": "12000",
+              "reused": "0",
+              "width": "12000",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "4",
+              "uncached": "64",
+              "reused": "12000",
+              "width": "64",
+              "path": "hybrid"
+            },
+            {
+              "request": "5",
+              "uncached": "63000",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "46616",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "30232",
+              "reused": "0",
+              "width": "16384",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "5",
+              "uncached": "13848",
+              "reused": "0",
+              "width": "13848",
+              "path": "primary-prefill"
+            },
+            {
+              "request": "6",
+              "uncached": "103",
+              "reused": "0",
+              "width": "94",
+              "path": "hybrid"
+            },
+            {
+              "request": "6",
+              "uncached": "9",
+              "reused": "0",
+              "width": "9",
+              "path": "hybrid"
+            }
+          ],
+          "interpretation": "Logical payload counters count actual expert calls/graph replays. Twice payload estimates host-staged PCIe traffic, not hardware-counter measurement. Transition wait includes draining prior work; it is not isolated incremental switching overhead."
+        }
+      }
+    }
+  }
+}
